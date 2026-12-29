@@ -1,42 +1,19 @@
-# Renaissance Babylonian Hours Clock — computational and historical model
+# Reading the Renaissance Babylonian Hours Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `babylonian-hours` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Renaissance Babylonian Hours Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Renaissance Babylonian Hours Clock.so` |
+The display starts at 00:00 BAB-R at computed sunrise. Hours are ordinary elapsed hours, with 60 minutes per hour and optional seconds. The next sunrise resets the reading. Because consecutive sunrises are not exactly 24 hours apart, the count can briefly reach or exceed 24.
 
-## Maintained model
+If the calculated sunrise were 06:20, the reading at 09:35 would be 03:15 BAB-R. At the next calculated sunrise the reading returns to 00:00, not at conventional midnight.
 
-Renaissance gnomonic 24 equal hours measured from computed sunrise.
+## Calculation
 
-## Historical scope / fidelity limitation
+Calculate sunrise from the annual equation of time, declination, coordinates and a 0.833-degree horizon correction. Count elapsed equal hours from the most recent valid sunrise. The timer considers the next unit boundary, a new sunrise and expiry of the oldest eligible event.
 
-**Implemented interpretation:** Renaissance European Babylonian hours.
+## Limits
 
-**Fidelity boundary:** Must not be confused with ancient Mesopotamian bēru timekeeping.
+The solar origin is calculated, not directly observed. Invalid coordinates fail and a missing origin produces N/A rather than a fabricated sunrise. Time zones and daylight saving do not change the solar calculation. No universal Renaissance locality or historical instrument is reconstructed. The solar model assumes an idealised sea-level horizon and standard depression. Local terrain and weather are not modelled.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+Renaissance gnomonic traditions included sunrise-origin hour counting, alongside sunset-origin Italian hours. These names refer to distinct historical display conventions.
 
-The clock owns both its notation and next-visible-tick scheduling. Its output needs valid geographic coordinates; missing/invalid coordinates are unavailable, not an implicit Greenwich location. Undefined solar crossings at extreme latitudes must be reported as unavailable rather than invented.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
