@@ -1,6 +1,6 @@
 # Renaissance Babylonian Hours Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 Renaissance sundials sometimes carried Babylonian hour lines showing equal hours elapsed since sunrise. This reading can be compared across the day without converting into the unequal seasonal units used on other dials. The name describes a gnomonic convention and should be distinguished from ancient cuneiform units.
 

@@ -2,11 +2,8 @@
 
 Renaissance sundials sometimes carried Babylonian hour lines showing equal hours elapsed since sunrise. This reading can be compared across the day without converting into the unequal seasonal units used on other dials. The name describes a gnomonic convention and should be distinguished from ancient cuneiform units.
 
-The InfiltratorOS clock resource `babylonian-hours` implements the [Renaissance Babylonian Hours Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
+The InfiltratorOS clock resource `babylonian-hours` implements the rules in the [Renaissance Babylonian Hours Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
-- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
-- [Feature and evidence register](docs/reference/COVERAGE.md)
-- [Illustrated reading guide](docs/GUIDE.pdf)
 - [Source history](SOURCE.md)
 
 ## Build and verify
