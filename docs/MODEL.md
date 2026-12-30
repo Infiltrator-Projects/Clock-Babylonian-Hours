@@ -1,19 +1,7 @@
-# Reading the Renaissance Babylonian Hours Clock
+# Renaissance Babylonian Hours Clock · model
 
-The display starts at 00:00 BAB-R at computed sunrise. Hours are ordinary elapsed hours, with 60 minutes per hour and optional seconds. The next sunrise resets the reading. Because consecutive sunrises are not exactly 24 hours apart, the count can briefly reach or exceed 24.
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-If the calculated sunrise were 06:20, the reading at 09:35 would be 03:15 BAB-R. At the next calculated sunrise the reading returns to 00:00, not at conventional midnight.
+Renaissance sundials sometimes carried Babylonian hour lines showing equal hours elapsed since sunrise. This reading can be compared across the day without converting into the unequal seasonal units used on other dials. The name describes a gnomonic convention and should be distinguished from ancient cuneiform units.
 
-## Calculation
-
-Calculate sunrise from the annual equation of time, declination, coordinates and a 0.833-degree horizon correction. Count elapsed equal hours from the most recent valid sunrise. The timer considers the next unit boundary, a new sunrise and expiry of the oldest eligible event.
-
-## Limits
-
-The solar origin is calculated, not directly observed. Invalid coordinates fail and a missing origin produces N/A rather than a fabricated sunrise. Time zones and daylight saving do not change the solar calculation. No universal Renaissance locality or historical instrument is reconstructed. The solar model assumes an idealised sea-level horizon and standard depression. Local terrain and weather are not modelled.
-
-## Background
-
-Renaissance gnomonic traditions included sunrise-origin hour counting, alongside sunset-origin Italian hours. These names refer to distinct historical display conventions.
-
-The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
+Use the fixed-event calculation for sunrise. Apply the noon model to each UTC candidate date, select the latest usable event ≤U and subtract it from U. The base hour is fixed. Never rescale the elapsed time by the length of the actual day. Never take elapsed hours modulo 24. An inverse reading needs the particular event date and location as well as the printed units.

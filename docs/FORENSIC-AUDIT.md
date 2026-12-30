@@ -1,3 +1,5 @@
+> Historical record from an earlier revision. Its test paths, dependencies and results belong to that revision. See the [current reference and test scope](reference/COVERAGE.md).
+
 # Review of 1.0.12
 
 The timer now respects the first sunrise after an unavailable polar interval, even with seconds on.
