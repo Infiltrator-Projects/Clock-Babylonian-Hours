@@ -4,6 +4,7 @@ Renaissance sundials sometimes carried Babylonian hour lines showing equal hours
 
 The InfiltratorOS clock resource `babylonian-hours` implements the rules in the [Renaissance Babylonian Hours Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
