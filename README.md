@@ -23,3 +23,7 @@ The portable resource is `build/Renaissance Babylonian Hours Clock.so`. Use `mak
 ## Model boundary
 
 The earliest and latest three days of the signed timestamp range are excluded to leave room for the search. A previous crossing can stay usable for part of the polar transition. Once the event leaves the five-date window the unavailable result is N/A BAB-R. Runtime civil offset has no role.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Renaissance Babylonian Hours.so` and `/System/Resources/Manuals/Clocks/Renaissance Babylonian Hours.pdf`. The package identifier remains `clock-babylonian-hours`.
